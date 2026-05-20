@@ -1,0 +1,21 @@
+<!--
+    partials/task_list.html
+    ───────────────────────
+    Renders all task rows. This replaces the contents of <tbody id="task-list">.
+
+    Context variables:
+      - tasks: list of Task model instances
+-->
+
+{% for task in tasks %}
+    {% include "partials/task_row.html" %}
+{% endfor %}
+
+{% if not tasks %}
+    <tr>
+        <td colspan="6" class="py-12 text-center text-gray-400">
+            <p class="text-lg">No tasks match your filters.</p>
+            <p class="text-sm mt-1">Try adjusting your search or filter criteria.</p>
+        </td>
+    </tr>
+{% endif %}

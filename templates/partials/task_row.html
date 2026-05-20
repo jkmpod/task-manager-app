@@ -1,0 +1,110 @@
+<!--
+    partials/task_row.html
+    ──────────────────────
+    Renders a single task as a <tr>. This is the core building block.
+
+    Context variables:
+      - task: a Task model instance
+
+    EXAMPLE PATTERN — Study this!
+    The status <select> below already has hx-put wired up. It demonstrates:
+      1. hx-put sends a PUT request to update this specific task's status
+      2. hx-target="#task-row-{{ task.id }}" targets THIS row only
+      3. hx-swap="outerHTML" replaces the entire <tr> with the server's response
+      4. The server returns this same template with the updated task data
+
+    You'll extend this pattern for other interactions.
+-->
+
+<tr id="task-row-{{ task.id }}" class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+
+    <!-- Week number -->
+    <td class="py-3 pr-4 text-sm text-gray-500 font-mono">
+        W{{ task.week_number }}
+    </td>
+
+    <!-- Title & description -->
+    <td class="py-3 pr-4">
+        <div class="text-sm font-medium text-gray-900">{{ task.title }}</div>
+        <div class="text-xs text-gray-500 mt-0.5 line-clamp-1">{{ task.description }}</div>
+    </td>
+
+    <!-- Category badge -->
+    <td class="py-3 pr-4">
+        {% if task.category == "assignment" %}
+            <span class="inline-block px-2 py-0.5 text-xs font-medium rounded-full bg-indigo-100 text-indigo-700">
+                Assignment
+            </span>
+        {% elif task.category == "quiz" %}
+            <span class="inline-block px-2 py-0.5 text-xs font-medium rounded-full bg-orange-100 text-orange-700">
+                Quiz
+            </span>
+        {% elif task.category == "end_term" %}
+            <span class="inline-block px-2 py-0.5 text-xs font-medium rounded-full bg-red-100 text-red-700">
+                End Term
+            </span>
+        {% elif task.category == "activity" %}
+            <span class="inline-block px-2 py-0.5 text-xs font-medium rounded-full bg-teal-100 text-teal-700">
+                Activity
+            </span>
+        {% elif task.category == "personal" %}
+            <span class="inline-block px-2 py-0.5 text-xs font-medium rounded-full bg-purple-100 text-purple-700">
+                Personal
+            </span>
+        {% endif %}
+    </td>
+
+    <!-- Due date -->
+    <td class="py-3 pr-4 text-sm text-gray-600">
+        {{ task.due_date.strftime('%b %d') }}
+    </td>
+
+    <!-- Status selector — THIS IS THE WORKING HTMX EXAMPLE -->
+    <td class="py-3 pr-4">
+        <select
+            name="status"
+            hx-put="/tasks/{{ task.id }}/status"
+            hx-target="#task-row-{{ task.id }}"
+            hx-swap="outerHTML"
+            class="text-xs border border-gray-300 rounded px-2 py-1
+                   {% if task.status == 'completed' %}bg-green-50 text-green-700
+                   {% elif task.status == 'in_progress' %}bg-blue-50 text-blue-700
+                   {% else %}bg-yellow-50 text-yellow-700{% endif %}"
+        >
+            <option value="pending" {% if task.status == "pending" %}selected{% endif %}>
+                Pending
+            </option>
+            <option value="in_progress" {% if task.status == "in_progress" %}selected{% endif %}>
+                In Progress
+            </option>
+            <option value="completed" {% if task.status == "completed" %}selected{% endif %}>
+                Completed
+            </option>
+        </select>
+    </td>
+
+    <!-- Actions -->
+    <td class="py-3 text-sm">
+        {% if task.category == "personal" %}
+            <!--
+                TODO (Milestone 2): Wire up this delete button.
+                It should hx-delete="/tasks/{{ task.id }}"
+                and remove this row from the DOM on success.
+
+                Hint: hx-target="#task-row-{{ task.id }}"
+                      hx-swap="outerHTML"
+                      (the server returns empty HTML on delete)
+
+                TODO (Milestone 3): Add hx-confirm="Are you sure?" for safety.
+            -->
+            <button
+                class="text-red-400 hover:text-red-600 text-xs"
+            >
+                Delete
+            </button>
+        {% else %}
+            <span class="text-gray-300 text-xs">—</span>
+        {% endif %}
+    </td>
+
+</tr>

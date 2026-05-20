@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Task Manager — Statistics for Data Science II</title>
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- HTMX (CDN) -->
+    <script src="https://unpkg.com/htmx.org@2.0.2"></script>
+
+    <style>
+        /* HTMX loading indicator — hidden by default, shown when class "htmx-request" is active */
+        .htmx-indicator {
+            display: none;
+        }
+        .htmx-request .htmx-indicator,
+        .htmx-request.htmx-indicator {
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen">
+
+    <!-- ─── Header ─────────────────────────────────────────────────────── -->
+    <header class="bg-white border-b border-gray-200 px-6 py-4">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <div>
+                <h1 class="text-xl font-bold text-gray-900">
+                    Statistics for Data Science II
+                </h1>
+                <p class="text-sm text-gray-500">
+                    Course Task Manager · 16 Weeks · Jan–Apr 2025
+                </p>
+            </div>
+            <span class="text-xs text-gray-400 font-mono">HTMX Assessment</span>
+        </div>
+    </header>
+
+    <!-- ─── Main Content ───────────────────────────────────────────────── -->
+    <main class="max-w-5xl mx-auto px-6 py-8">
+
+        <!--
+            STATS PANEL
+            ───────────
+            TODO (Milestone 3): Make this auto-update by adding:
+              hx-get="/stats"
+              hx-trigger="load, every 10s"
+              hx-swap="innerHTML"
+        -->
+        <div id="stats-panel" class="mb-8">
+            <!-- Stats card will be loaded here -->
+        </div>
+
+        <!--
+            CONTROLS: Search, Filters, Week Selector
+            ─────────────────────────────────────────
+            TODO (Milestone 1): Wire up these controls with HTMX attributes.
+            The search bar, category tabs, and week selector should all
+            target #task-list-container below.
+        -->
+        <div id="controls" class="mb-6 space-y-4">
+
+            <!-- Search bar -->
+            <div class="relative">
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search tasks by title..."
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg
+                           focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                >
+                <!-- Loading indicator for search -->
+                <span class="htmx-indicator absolute right-3 top-2.5 text-gray-400 text-sm">
+                    searching...
+                </span>
+            </div>
+
+            <!-- Category filter tabs -->
+            <div class="flex flex-wrap gap-2">
+                <button class="px-3 py-1.5 text-sm rounded-full bg-gray-900 text-white">
+                    All
+                </button>
+                <button class="px-3 py-1.5 text-sm rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200">
+                    Assignments
+                </button>
+                <button class="px-3 py-1.5 text-sm rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200">
+                    Quizzes
+                </button>
+                <button class="px-3 py-1.5 text-sm rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200">
+                    Activities
+                </button>
+                <button class="px-3 py-1.5 text-sm rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200">
+                    Personal
+                </button>
+            </div>
+
+            <!-- Week selector -->
+            <div id="week-nav" class="flex gap-1 overflow-x-auto pb-2">
+                <!-- TODO: Load week buttons via hx-get="/weeks" or build them statically -->
+            </div>
+        </div>
+
+        <!--
+            ADD PERSONAL TASK FORM
+            ──────────────────────
+            TODO (Milestone 2): Build a form here that hx-post="/tasks"
+            and appends the new row to #task-list below.
+        -->
+        <div id="task-form-area" class="mb-6">
+            {% include "partials/task_form.html" %}
+        </div>
+
+        <!--
+            TASK LIST
+            ─────────
+            TODO (Milestone 1): Add hx-get="/tasks" hx-trigger="load"
+            to load the initial task list on page open.
+        -->
+        <div id="task-list-container">
+            <table class="w-full">
+                <thead class="text-left text-xs text-gray-500 uppercase tracking-wider border-b">
+                    <tr>
+                        <th class="pb-3 pr-4">Week</th>
+                        <th class="pb-3 pr-4">Task</th>
+                        <th class="pb-3 pr-4">Category</th>
+                        <th class="pb-3 pr-4">Due Date</th>
+                        <th class="pb-3 pr-4">Status</th>
+                        <th class="pb-3">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="task-list">
+                    <!--
+                        Task rows will be loaded here by HTMX.
+                        The endpoint GET /tasks returns the contents of
+                        partials/task_list.html, which renders <tr> elements.
+                    -->
+                </tbody>
+            </table>
+
+            <!-- Empty state (shown when no tasks loaded yet) -->
+            <div id="empty-state" class="text-center py-12 text-gray-400">
+                <p class="text-lg">No tasks loaded yet.</p>
+                <p class="text-sm mt-1">Wire up HTMX to get started.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ─── Footer ─────────────────────────────────────────────────────── -->
+    <footer class="border-t border-gray-200 mt-16 py-6 text-center text-xs text-gray-400">
+        HTMX + FastAPI Assessment · Do not modify the backend unless necessary
+    </footer>
+
+</body>
+</html>

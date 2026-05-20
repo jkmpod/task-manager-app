@@ -1,0 +1,30 @@
+<!--
+    partials/week_nav.html
+    ──────────────────────
+    Horizontal week selector. Each button fetches tasks for that week.
+
+    Context variables:
+      - weeks: range(1, 17)
+      - active_week: int (0 = no week selected / show all)
+
+    TODO (Milestone 1): The intern needs to add HTMX attributes to each button:
+      - hx-get="/tasks?week={{ w }}"
+      - hx-target="#task-list"
+      - hx-swap="innerHTML"
+-->
+
+<button
+    class="px-3 py-1 text-xs rounded-full flex-shrink-0
+           {% if active_week == 0 %}bg-gray-900 text-white{% else %}bg-gray-100 text-gray-600 hover:bg-gray-200{% endif %}"
+>
+    All
+</button>
+
+{% for w in weeks %}
+    <button
+        class="px-3 py-1 text-xs rounded-full flex-shrink-0
+               {% if active_week == w %}bg-gray-900 text-white{% else %}bg-gray-100 text-gray-600 hover:bg-gray-200{% endif %}"
+    >
+        W{{ w }}
+    </button>
+{% endfor %}
