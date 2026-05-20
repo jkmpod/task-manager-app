@@ -12,3 +12,7 @@ build/
 .vscode/
 *.swp
 *.swo
+
+# uv environment locks
+.uv/
+uv.lock
