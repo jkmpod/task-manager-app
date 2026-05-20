@@ -1,25 +1,10 @@
-<!--
-    partials/task_form.html
-    ───────────────────────
-    Form for creating a personal task.
-
-    TODO (Milestone 2): The intern needs to add HTMX attributes to this form:
-      - hx-post="/tasks"
-      - hx-target="#task-list"
-      - hx-swap="beforeend"  (append the new row at the bottom)
-      - The form should clear itself after submission.
-        Hint: add hx-on::after-request="this.reset()" on the <form> tag.
-
-    This partial is already structured — the intern just needs to wire it up.
--->
-
 <details class="bg-white rounded-lg border border-gray-200">
     <summary class="px-4 py-3 cursor-pointer text-sm font-medium text-gray-700 hover:text-gray-900">
         + Add Personal Task
     </summary>
 
     <div class="px-4 pb-4 pt-2 border-t border-gray-100">
-        <form class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <form hx-post="/tasks" hx-target="#task-list" hx-swap="beforeend" hx-on::after-request="this.reset()" class="grid grid-cols-1 md:grid-cols-2 gap-3">
 
             <div class="md:col-span-2">
                 <label class="block text-xs text-gray-500 mb-1">Title</label>

@@ -1,21 +1,3 @@
-<!--
-    partials/task_row.html
-    ──────────────────────
-    Renders a single task as a <tr>. This is the core building block.
-
-    Context variables:
-      - task: a Task model instance
-
-    EXAMPLE PATTERN — Study this!
-    The status <select> below already has hx-put wired up. It demonstrates:
-      1. hx-put sends a PUT request to update this specific task's status
-      2. hx-target="#task-row-{{ task.id }}" targets THIS row only
-      3. hx-swap="outerHTML" replaces the entire <tr> with the server's response
-      4. The server returns this same template with the updated task data
-
-    You'll extend this pattern for other interactions.
--->
-
 <tr id="task-row-{{ task.id }}" class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
 
     <!-- Week number -->
@@ -59,7 +41,7 @@
         {{ task.due_date.strftime('%b %d') }}
     </td>
 
-    <!-- Status selector — THIS IS THE WORKING HTMX EXAMPLE -->
+    <!-- Status selector -->
     <td class="py-3 pr-4">
         <select
             name="status"
@@ -86,18 +68,11 @@
     <!-- Actions -->
     <td class="py-3 text-sm">
         {% if task.category == "personal" %}
-            <!--
-                TODO (Milestone 2): Wire up this delete button.
-                It should hx-delete="/tasks/{{ task.id }}"
-                and remove this row from the DOM on success.
-
-                Hint: hx-target="#task-row-{{ task.id }}"
-                      hx-swap="outerHTML"
-                      (the server returns empty HTML on delete)
-
-                TODO (Milestone 3): Add hx-confirm="Are you sure?" for safety.
-            -->
             <button
+                hx-delete="/tasks/{{ task.id }}"
+                hx-target="#task-row-{{ task.id }}"
+                hx-swap="outerHTML"
+                hx-confirm="Are you sure you want to delete this personal task?"
                 class="text-red-400 hover:text-red-600 text-xs"
             >
                 Delete
