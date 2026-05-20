@@ -7,7 +7,7 @@ A pre-built FastAPI backend for a 16-week course task manager. Your job: **build
 ```bash
 # 1. Clone and enter the repo
 git clone <repo-url>
-cd task-manager-htmx
+cd task-manager-app
 
 # 2. Create a virtual environment
 python -m venv venv

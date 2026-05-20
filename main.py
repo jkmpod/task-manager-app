@@ -25,10 +25,11 @@ def on_startup():
 @app.get("/", response_class=HTMLResponse)
 def index(request: Request):
     """Serve the shell page. The main content area is empty — HTMX fills it."""
-    return templates.TemplateResponse("index.html", {
-        "request": request,
-        "weeks": range(1, 17),
-    })
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={"weeks": range(1, 17)},
+    )
 
 
 # ─── Task List (HTML fragment) ─────────────────────────────────────────────────
@@ -65,8 +66,9 @@ def get_tasks(
     tasks = query.order_by(Task.week_number, Task.due_date).all()
 
     return templates.TemplateResponse(
-        "partials/task_list.html",
-        {"request": request, "tasks": tasks},
+        request=request,
+        name="partials/task_list.html",
+        context={"tasks": tasks},
     )
 
 
@@ -80,8 +82,9 @@ def get_task(request: Request, task_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Task not found")
 
     return templates.TemplateResponse(
-        "partials/task_row.html",
-        {"request": request, "task": task},
+        request=request,
+        name="partials/task_row.html",
+        context={"task": task},
     )
 
 
@@ -116,8 +119,9 @@ def create_task(
     db.refresh(task)
 
     return templates.TemplateResponse(
-        "partials/task_row.html",
-        {"request": request, "task": task},
+        request=request,
+        name="partials/task_row.html",
+        context={"task": task},
     )
 
 
@@ -146,8 +150,9 @@ def update_task_status(
     db.refresh(task)
 
     return templates.TemplateResponse(
-        "partials/task_row.html",
-        {"request": request, "task": task},
+        request=request,
+        name="partials/task_row.html",
+        context={"task": task},
     )
 
 
@@ -206,9 +211,9 @@ def get_stats(request: Request, db: Session = Depends(get_db)):
     )
 
     return templates.TemplateResponse(
-        "partials/stats_card.html",
-        {
-            "request": request,
+        request=request,
+        name="partials/stats_card.html",
+        context={
             "total": total,
             "completed": completed,
             "in_progress": in_progress,
@@ -224,6 +229,7 @@ def get_stats(request: Request, db: Session = Depends(get_db)):
 def get_weeks(request: Request, active_week: int = 0):
     """Return week selector buttons as an HTML fragment."""
     return templates.TemplateResponse(
-        "partials/week_nav.html",
-        {"request": request, "weeks": range(1, 17), "active_week": active_week},
+        request=request,
+        name="partials/week_nav.html",
+        context={"weeks": range(1, 17), "active_week": active_week},
     )
